@@ -42,7 +42,7 @@ One part of Lind is the library OS built with RePy. Though in the early stages o
 There are several things that using RePy gives us. RePy has more advanced policy mechanism with regards to resource consumption. RePy has rate limiting for file and network I/O. It has white and black lists for network connections ports etc. It has memory use monitoring, and CPU consumption monitoring.
 
 
-![](https://seattle.poly.edu/attachment/wiki/Lind/LindDesignDocument.png)
+![](https://seattle.poly.edu/raw-attachment/wiki/Lind/LindDesignDocument.png)
 
 
 Conceptional view of the Lind library OS.
