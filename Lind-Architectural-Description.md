@@ -24,11 +24,11 @@ For implemented system calls, both lind_platform.h files (noted below) must matc
 
 
 
-*   native_client/src/trusted/service_runtime/lind_syscalls.c (SafePOSIX syscalls)
-*   native_client/src/trusted/service_runtime/nacl_syscall_common.c (Internal Runtime Syscals ie fork, exec, etc)
-*   native_client/blob/lind/src/shared/platform/lind_platform.c (RPC)
-*   native_client/blob/lind/src/shared/platform/lind_platform.h
-*   include/lind_platform.h
+*   `native_client/src/trusted/service_runtime/lind_syscalls.c` (SafePOSIX syscalls)
+*   `native_client/src/trusted/service_runtime/nacl_syscall_common.c` (Internal Runtime Syscals ie fork, exec, etc)
+*   `native_client/blob/lind/src/shared/platform/lind_platform.c` (RPC)
+*   `native_client/blob/lind/src/shared/platform/lind_platform.h`
+*   `include/lind_platform.h`
 
 
 ## Runtime
@@ -38,23 +38,23 @@ For implemented system calls, both lind_platform.h files (noted below) must matc
 
 **Brief:**
 
-The NaCl runtime environment manages the execution of the compiled nexe program. In `sel_main` various environment and runtime variables are initialized. LindPythonInit launches `lind_server` via `repy`. The `nap` struct is created by the `NaClAppCtor` function, and contains application state. NaCl runtime handles file descriptors as well as signals. Caging setup is prepared before the program is launched in its own thread via `NaClCreateMainThread`/`NaClAppThreadSpawn`.
+The NaCl run-time environment manages the execution of the compiled nexe program. In `sel_main` various environment and run-time variables are initialized. LindPythonInit launches `lind_server` via Repy. The `nap` struct is created by the `NaClAppCtor` function, and contains application state. NaCl runtime handles file descriptors as well as signals. Caging setup is prepared before the program is launched in its own thread via `NaClCreateMainThread`/`NaClAppThreadSpawn`.
 
-**RPC: **
+**RPC:**
 
-Lind packages systems calls and sends them to the Repy lind server via the function “CallPythonFunc” this triggers LindSyscall which is documented below.
+Lind packages systems calls and sends them to the Repy lind server via the function `CallPythonFunc` this triggers `LindSyscall` which is documented below.
 
 **Relevant Files:**
 
 
 
-*   native_client/src/trusted/service_runtime/
-    *   nacl_test_injection_main.c
-    *   sel_main.c
-    *   sel_ldr_standard.c
-    *   Sel_ldr.c
-    *   lind_syscalls.c (SafePOSIX syscalls/RPC)
-*   native_client/blob/lind/src/shared/platform/lind_platform.c (RPC)
+*   `native_client/src/trusted/service_runtime/`
+    *   `nacl_test_injection_main.c`
+    *   `sel_main.c`
+    *   `sel_ldr_standard.c`
+    *   `Sel_ldr.c`
+    *   `lind_syscalls.c` (SafePOSIX syscalls/RPC)
+*   `native_client/blob/lind/src/shared/platform/lind_platform.c` (RPC)
 
 
 ### Repy + Safe POSIX
@@ -65,7 +65,7 @@ The Safe POSIX implementation, created using Seattle’s Repy, handles system ca
 
 **Server:**
 
-The lind server is initialized at the beginning of NaCl execution, and acts as a micro-visor for the Repy portion of Lind. The Lind server accepts RPC calls from NaCl via the “LindSyscall” function, which calls the dispatcher to route the system call to the appropriate SafePosix implementation.
+The lind server is initialized at the beginning of NaCl execution, and acts as a micro-visor for the Repy portion of Lind. The Lind server accepts RPC calls from NaCl via the `LindSyscall` function, which calls the dispatcher to route the system call to the appropriate SafePosix implementation.
 
 **System Calls:**
 
@@ -79,8 +79,8 @@ Filesystem operations are mainly handled through the SafePOSIX implementation in
 
 
 
-*   nacl_repy/blob/develop/seattlelib/
-    *   lind_server.mix
-    *   Dispatcher.repy
-    *   Various prefix_systemcall.repy with net, sys, and fs as prefixes.
-    *   lind_fs_calls.py
+*   `nacl_repy/blob/develop/seattlelib/`
+    *   `lind_server.mix`
+    *   `dispatcher.repy`
+    *   Various `prefix_systemcall.repy` with net, sys, and fs as prefixes.
+    *   `lind_fs_calls.py`
