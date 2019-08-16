@@ -8,7 +8,7 @@ This wiki serves to be an architectural map of how Lind functions internally. Th
 
 ### NaCl-GCC + Toolchain
 
-**Brief: **
+**Brief:**
 
 NaCl-GCC, the Native Client compiler, produces binaries with software fault isolation preventing applications from performing system calls or executing arbitrary instructions. 
 
@@ -36,7 +36,7 @@ For implemented system calls, both lind_platform.h files (noted below) must matc
 
 ### Native Client
 
-**Brief: **
+**Brief:**
 
 The NaCl runtime environment manages the execution of the compiled nexe program. In `sel_main` various environment and runtime variables are initialized. LindPythonInit launches `lind_server` via `repy`. The `nap` struct is created by the `NaClAppCtor` function, and contains application state. NaCl runtime handles file descriptors as well as signals. Caging setup is prepared before the program is launched in its own thread via `NaClCreateMainThread`/`NaClAppThreadSpawn`.
 
@@ -59,7 +59,7 @@ Lind packages systems calls and sends them to the Repy lind server via the funct
 
 ### Repy + Safe POSIX
 
-**Brief: **
+**Brief:**
 
 The Safe POSIX implementation, created using Seattle’s Repy, handles system calls delivered via RPC from NaCl. Currently this handles filesystem, network, and sys related system calls.
 
