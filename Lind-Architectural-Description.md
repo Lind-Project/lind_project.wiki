@@ -14,7 +14,11 @@ NaCl-GCC, the Native Client compiler, produces binaries with software fault isol
 
 **System Calls:**
 
-The Lind (modified NaCL) toolchain updates system calls to their Lind implementation for the compiled binaries. IRT (Internal Runtime) syscalls, such as `fork` and `exec`,  are modified on the native client side to handle program execution with aspects such as caging. Syscalls that run through SafePOSIX are modified to communicate via RPC to the Lind Server.
+The Lind (modified NaCL) toolchain updates system calls to their Lind implementation for the compiled binaries. Some syscalls, such as `fork` and `exec`,  are modified on the native client side to handle program execution with aspects such as caging. Syscalls that run through SafePOSIX are modified to communicate via RPC to the Lind Server.
+
+**glibc:*
+Lind's modified glibc handles system call replacement during compilation. The Internal Runtime (IRT) handler configures Lind to use NaCl's syscall replacement or redirect immediately to the Lind RPC.
+
 
 **Note:**
 
@@ -25,9 +29,12 @@ For implemented system calls, both lind_platform.h files (noted below) must matc
 
 
 *   `native_client/src/trusted/service_runtime/lind_syscalls.c` (SafePOSIX syscalls)
-*   `native_client/src/trusted/service_runtime/nacl_syscall_common.c` (Internal Runtime Syscals ie fork, exec, etc)
+*   `native_client/src/trusted/service_runtime/nacl_syscall_common.c` (NaCl Syscalls ie fork, exec, etc)
 *   `native_client/blob/lind/src/shared/platform/lind_platform.c` (RPC)
 *   `native_client/blob/lind/src/shared/platform/lind_platform.h`
+*   `lind_glibc/sysdeps/nacl/irt_syscalls.c` (IRT handler - chooses between NaCl and lind)
+*   `lind_glibc/sysdeps/nacl/lind_syscalls.h`
+*   `lind_glibc/sysdeps/nacl/lind_syscalls.c`
 *   `include/lind_platform.h`
 
 
