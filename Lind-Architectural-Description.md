@@ -76,7 +76,7 @@ The lind server is initialized at the beginning of NaCl execution, and acts as a
 
 **System Calls:**
 
-SafePOSIX system calls are implemented in Repy. Filesystem calls live inlind_fs_calls.py. There are 
+SafePOSIX system calls are implemented in Repy. 
 
 **Filesystem:**
 
@@ -89,5 +89,5 @@ Filesystem operations are mainly handled through the SafePOSIX implementation in
 *   `nacl_repy/blob/develop/seattlelib/`
     *   `lind_server.mix`
     *   `dispatcher.repy`
-    *   Various `prefix_systemcall.repy` with net, sys, and fs as prefixes.
+    *   Various `(prefix)_systemcall.repy` with net, sys, and fs as prefixes.
     *   `lind_fs_calls.py`
