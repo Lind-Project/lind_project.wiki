@@ -21,8 +21,24 @@ However, if the code is failing in a loaded library (commonly glibc), you'll hav
 
 You can find the library pc by subtracting the given program pc from the offset where your library was loaded into memory. Then run `addr2line` on the compiled library with that new PC.
 
+## Linking GLIBC into GDB
+
+Find your relative glibc load address as detailed in the previous section. The easiest way to do this is run the program with high verbosity and break on NaClSysOpen. You'll eventually see an open of libc such as `/lib/glibc/libc.so.990e7c45`. Note the FD it yields, and look down the log a bit to see a corresponding mmap using that FD number. Where this maps is the relative address. You should also note the offset it uses.
+
+Find the text address of your glibc by using `readelf`. ie. `readelf /lib/glibc/libc.so.990e7c45`. Note the text adddress with the offset you just recorded subtracted. IE if the text address is 0x0010700, and your offset is 0x0010000, use 0x700.
+
+Now combine the base address for the cage you're failing in, the relative glibc address, and the modified text address. Ie a base address of 0x4d2b00000000, a relative glibc address of 0x011f0000, and a text address of 0x700 would yield an address of 0x4d2b011f0700.
+
+Now, in GDB, break before where your segmentation fault or the spot where you want to debug occurs. Input the command `add-symbol-file local-glibc-path calculated-load-address`. Note that this is the local address and not the SafePOSIX address that we noted in the earlier load.
+
+For example:
+`add-symbol-file /home/lind/lind_project/lind/repy/lib/glibc/libc.so.990e7c45 0x4d2b011f0700`
+
+You should now be able to put breakpoints in gdb for glibc.
+
 ## Cage IDs
 
+Often seemingly inexplicable problems have been found out to be due to corrupted cage ID transmission. Make sure your cage IDs match from their NaCl RPC stubs in lind_platform.c with their interception in the SafePOSIX dispatcher (dispatcher.repy), either by enabling debugging in SafePOSIX or adding print statements.
 
 ## Common Errors
 
