@@ -42,6 +42,7 @@ You should now be able to put breakpoints in gdb for glibc.
 Installation for Mozilla's `rr` is documented [here](https://github.com/mozilla/rr/wiki/Building-And-Installing). Below is a brief summary for setting up alongside Lind.
 
 **Configure the Host**
+
 On your host, outside of Docker, you need to turn on the perf event counter.
 `$ sudo sysctl kernel.perf_event_paranoid=1`
 
@@ -52,12 +53,14 @@ $ sudo bash
 # exit
 ```
 **Install Packages**
+
 Inside Docker, add the following packages via pacman
 `$ sudo pacman -S cmake capnproto community/python-pexpect`
 You may need to update the database using: 
 `$ sudo pacman -Syy`
 
 **Installation**
+
 Clone the `rr` [repository from GitHub.](https://github.com/mozilla/rr) into your home folder. I'm using the `lind_project` folder in this example.
 
 Alongside of that directory create a build directory and cd into it.
@@ -68,11 +71,13 @@ Then run `cmake on the rr folder, and finally run `make`
 
 **Using RR**
 
-Like with gdb, we'll need to run this from the `lind/repy/repy` folder. Run the following command to record with RR, where PATH/TO/BUILD is your build folder, and YOUR-NEXE-FILE is the compiled program you want to run.
+Like with GDB, we'll need to run this from the `lind/repy/repy` folder. Run the following command to record with RR, where PATH/TO/BUILD is your build folder, and YOUR-NEXE-FILE is the compiled program you want to run.
 `$ ~/PATH/TO/BUILD/bin/rr record ../bin/sel_ldr -a -v -v -v -v -- "/lib/glibc/runnable-ld.so" --library-path "/lib/glibc" /YOUR-NEXE-FILE`
 
 Now you can replay and debug that recording with RR using:
 `$ ~/PATH/TO/BUILD/bin/rr replay`
+
+Now in addition to GDB's base tools you have the ability to reverse (using GDB's syntax + r, so reverse continue would be `rc`). This is super handy if you want to set a watch point using `watch -l VAR_NAME` and reverse back to find where it was last changed.
 
 ## Cage IDs
 
