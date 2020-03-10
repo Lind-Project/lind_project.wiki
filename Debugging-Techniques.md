@@ -36,6 +36,44 @@ For example:
 
 You should now be able to put breakpoints in gdb for glibc.
 
+## Debugging with RR
+
+### Installation
+Installation for Mozilla's `rr` is documented [here](https://github.com/mozilla/rr/wiki/Building-And-Installing). Below is a brief summary for setting up alongside Lind.
+
+**Configure the Host**
+On your host, outside of Docker, you need to turn on the perf event counter.
+`$ sudo sysctl kernel.perf_event_paranoid=1`
+
+You can apply the setup automatically on startup by running
+```
+$ sudo bash 
+# echo 'kernel.perf_event_paranoid=1' > '/etc/sysctl.d/51-enable-perf-events.conf'
+# exit
+```
+**Install Packages**
+Inside Docker, add the following packages via pacman
+`$ sudo pacman -S cmake capnproto community/python-pexpect`
+You may need to update the database using: 
+`$ sudo pacman -Syy`
+
+**Installation**
+Clone the `rr` [repository from GitHub.](https://github.com/mozilla/rr) into your home folder. I'm using the `lind_project` folder in this example.
+
+Alongside of that directory create a build directory and cd into it.
+`$ mkdir build && cd build`
+Then run `cmake on the rr folder, and finally run `make`
+`$ cmake ../rr`
+`$ make -j 16`
+
+**Using RR**
+
+Like with gdb, we'll need to run this from the `lind/repy/repy` folder. Run the following command to record with RR, where PATH/TO/BUILD is your build folder, and YOUR-NEXE-FILE is the compiled program you want to run.
+`$ ~/PATH/TO/BUILD/bin/rr record ../bin/sel_ldr -a -v -v -v -v -- "/lib/glibc/runnable-ld.so" --library-path "/lib/glibc" /YOUR-NEXE-FILE`
+
+Now you can replay and debug that recording with RR using:
+`$ ~/PATH/TO/BUILD/bin/rr replay`
+
 ## Cage IDs
 
 Often seemingly inexplicable problems have been found out to be due to corrupted cage ID transmission. Make sure your cage IDs match from their NaCl RPC stubs in lind_platform.c with their interception in the SafePOSIX dispatcher (dispatcher.repy), either by enabling debugging in SafePOSIX or adding print statements.
