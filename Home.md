@@ -1,6 +1,14 @@
+
+
 # **Lind: Secure Lightweight Cloud Computing**
 
+Lind is a single process sandbox that provides an option to safely execute programs and control its resource (network, file, memory, cpu, etc.) usage at the process granularity. Lind executes applications in an isolated environment from the rest of the applications in the system, and thus limits the damage of bugs or security flaws in the application.
+
 Lind is an attempt to provide a new secure lightweight cloud computing environment in the form of a new library operating system. The goal of the project is to create a lightweight cloud runtime environment for x86, using[  Native Client (NaCl)](http://code.google.com/p/nativeclient/) and[ Repy](https://seattle.poly.edu/wiki/RepyV2API). The project will implement a useful subset of the POSIX API within NaCl to run through Repy. This wiki page details the motivation and design of Lind, and explains how you can start using it yourself.
+
+In Old Norse, Old High German and Old English a “lind” is a shield constructed with two layers of linden wood. Linden wood shields are lightweight, and do not split easily, an appropriate metaphor for a sandboxing system which employs two technologies.
+
+
 
 
 ## **Motivation**
@@ -18,6 +26,10 @@ The motivation of this NaCl Repy hybrid is to expand NaCl’s access to the syst
 
 
 ---
+
+### **How is Lind implemented?**
+
+We constructed a prototype architecture for the Lind sandbox to satisfy the isolation and performance requirements. Efficient computation and providing a broad array of system services are the two goals of the Lind sandbox. For computation, Lind leverages ​Google Native Client (NaCl) execution environment. NaCl allows the efficient execution of legacy code in the form of x86 and ARM binaries that are built with a lightly modified compiler tool chain. For operating system access, Lind provides a subset of the POSIX API which is sufficient for many programs. The POSIX API, which itself is difficult to secure, is constructed using the ​Seattle Repy sandbox which provides performance isolation and safety.
 
 
 Lind is designed to minimize its footprint within the TCB. To do that, most of the Lind code runs within NaCl RePy.
@@ -46,6 +58,14 @@ There are several things that using RePy gives us. RePy has more advanced policy
 
 
 Conceptional view of the Lind library OS.
+
+### **How is Lind different from other Sandboxing and Software Fault Isolation techniques?**
+
+Most existing sandboxing techniques like ​Microsoft's Drawbridge, ​Apple's Sandbox and ​Docker project require some kernel modifications which reduces the portability of applications. In comparison, Lind completely exists in the user space without requiring any kernel changes, thereby increasing the portability of the solution.
+
+There are different granularities of isolation. Object based isolation in a programming language might not isolate CPU or file system between each object. A purpose built virtual machine on the other hand offers perfect isolation, but is expensive and inefficient. Lind is a tradeoff of the two extremes. It is designed to run compiled binary applications on many platforms, while monitoring and controlling the resource usage of a process through flexible polices, allowing a per-application policy approach to building systems.
+
+Because Lind relies on ​Google Native Client and ​Seattle Repy, each having a very small trusted computing base (TCB), the resulting trusted computing base of Lind is very small. Because of a small TCB, we can be more confident of the absense of security bugs in Lind itself.
 
 
 ### **Goals**
