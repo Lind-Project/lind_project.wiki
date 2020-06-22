@@ -5,7 +5,7 @@ This wiki serves to be an architectural map of how Lind functions internally. Th
 
 ## Overall Architecture
 
-![Architecture]()
+![Architecture](https://github.com/Lind-Project/lind_project/blob/master/docs/lind-arch.png)
 
 ## Compilation
 
@@ -15,7 +15,7 @@ This wiki serves to be an architectural map of how Lind functions internally. Th
 
 NaCl-GCC, the Native Client compiler, produces binaries with software fault isolation preventing applications from performing system calls or executing arbitrary instructions. 
 
-![Compilation process](https://raw.githubusercontent.com/mzhang15/pictures/master/lind_arch2.png)
+![Compilation Process](https://github.com/Lind-Project/lind_project/blob/master/docs/toolchain.png)
 
 **System Calls:**
 
