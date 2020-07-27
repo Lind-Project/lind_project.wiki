@@ -1,3 +1,10 @@
+## Docker
+
+Currently, it's much easier to run Lind using the pre-built docker images via dockerhub. Currently it is extremely difficult/not possible to build Lind natively, due to needing downgraded versions of `make` and `texinfo` to build Lind's version of glibc.
+
+Alternatively, you can build a docker image yourself by recursively cloning the `lind_project` repository, and running `make latest`.
+
+
 ## Build Script Dependencies
 
 If you decide to instead build Lind on your host system, the following
