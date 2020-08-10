@@ -15,3 +15,5 @@ suite.sh should be invoked in the following way:
 `./suite.sh [<non-deterministic files>] [-d <deterministic files>] [-v]`
 
 <non-deterministic files> should be files that consist of a newline separated list of the non-deterministic C files that you want to compile for the test. <deterministic files> should be the same but for deterministic C files. -v specifies verbosity.
+
+For each nondeterministic test example.c, there should be a corresponding python file example.py, which will receive the output from the Lind compiled version and the output from the native compiled version (in that order) in argv, and exit with 0 on success and some other value on failure.
