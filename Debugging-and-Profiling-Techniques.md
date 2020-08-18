@@ -90,3 +90,19 @@ Using the wrong type of nexe (nacl-x86-32 on an x86-64 or vice versa)
 or a corrupt nexe file may be responsible for this error.**
 
 This one seems to come from a branch lagging behind, particularly Native Client. Are you sure your branches are pulled and up to date?
+
+## Profiling with perf and FlameGraph
+
+Using `perf` for performance testing in Lind can be quite useful, especially when paired with [Brendan Gregg's FlameGraph implementation.](http://www.brendangregg.com/FlameGraphs/cpuflamegraphs.html#FlameGraph)
+This can be cloned from github here: 
+`git clone https://github.com/brendangregg/FlameGraph`
+
+Instructions 
+```
+# cd FlameGraph
+# perf record -F 99 -a --call-graph dwarf -- lind /your_progam_and_args.nexe args
+# perf script | ./stackcollapse-perf.pl > out.perf-folded
+# ./flamegraph.pl out.perf-folded > your_graph_name.svg
+```
+
+For Lind, it's important to use the `--call-graph dwarf` flag instead of just the `-g` flag because of it's utilization of the dwarf format.
