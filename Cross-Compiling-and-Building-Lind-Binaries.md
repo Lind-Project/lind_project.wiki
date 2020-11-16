@@ -1,5 +1,8 @@
-# Building binaries for lind:
-The scripts for cross-compilation and building of programs in `lind_project/tests/applications/` are in the executable `bootstrap_nacl` files in their respective folders. After running the `bootstrap_nacl` file, the binaries can be run like the .nexe files after being copied into the lind file system.
+## Building binaries for Lind:
+The scripts for cross-compilation and building of programs in `lind_project/tests/applications/` are in the executable `bootstrap_nacl` files in their respective folders. 
+
+## Running Lind binaries.
+After running the `bootstrap_nacl` file, the resulting binaries can be run like the .nexe files after being copied into the Lind file system.
 
 ## Information about specific programs:
 
