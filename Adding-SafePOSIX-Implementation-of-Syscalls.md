@@ -19,6 +19,7 @@ To match the syscall with its Lind implementation, add a new pairing here:
 - `nacl_repy/seattlelib/dispatcher.repy`
 
 Add the syscall's Lind implementation here:
-- `nacl_repy/seattlelib/lind_fs_calls.py`
+- `nacl_repy/seattlelib/lind_fs_calls.py` OR
+- `nacl_repy/seattlelib/lind_net_calls.py`
 
 In this directory, you will also need to create a new `.repy` file that will act as the syscall's handler. There you do any mandatory checking and, after the syscall is implemented, pack the result back to NaCl.
