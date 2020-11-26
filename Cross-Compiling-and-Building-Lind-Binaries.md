@@ -39,13 +39,17 @@ The introduction of a new binary to Lind is a multi-step process. This process i
 This is the most fundamental part of the process as it is how we denote that the binary should be cross-compiled. Here, the relevant variables denoting compilers and the linker to be used should be updated to their `x86_64-nacl` counterparts with the given lines of code:
 
 `export CC=x86_64-nacl-gcc`
+
 `export CXX=x86_64-nacl-g++`
+
 `export LD=x86_64-nacl-ld`
 
 The flags for each of these should also be updated. The generic code used for this is:
 
 `export CFLAGS='-g -fno-pie'`
+
 `export CXXFLAGS='-g -fno-pie'`
+
 `export LDFLAGS='-g -fno-pie'`
 
 Please note that the flag values are flexible, an can be changed. Some programs will fail to build with certain flags, so this process should be undertaken alongside the debugging process. For example, the build process of `nginx` coul only be completed after the removal of the `-fno-pie` flag from `CFLAGS`.
