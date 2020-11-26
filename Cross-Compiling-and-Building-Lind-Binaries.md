@@ -39,7 +39,7 @@ The introduction of a new binary to Lind is a multi-step process. This process i
 
 A folder with the application name including the source code needed to build the application should be put under `tests/applications`.
 
-### 1) Initialization of General Variables in bootstrap_nacl:
+### 1) Initialization of General Variables in `bootstrap_nacl`:
 
 This is the most fundamental part of the process as it is how we denote that the binary should be cross-compiled. Here, the relevant variables denoting compilers and the linker to be used should be updated to their `x86_64-nacl` counterparts with the given lines of code:
 
