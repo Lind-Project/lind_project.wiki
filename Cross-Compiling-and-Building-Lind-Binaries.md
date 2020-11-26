@@ -35,7 +35,8 @@ The details about the building process can be found under [Issue 64](https://git
 
 The introduction of a new binary to Lind is a multi-step process. This process is largely dependent on a bootstrap file's debugging for each program, and therefore has unique steps for each application. Still, a good number of the unique problems faced are variations of a small subset of problems. The information below can serve as a guide in planning a roadmap for this process by detailing out the most common problems and their solutions.
 
-### 1) Initialization of general variables in bootstrap_nacl:
+### 1) Initialization of General Variables in bootstrap_nacl:
+
 This is the most fundamental part of the process as it is how we denote that the binary should be cross-compiled. Here, the relevant variables denoting compilers and the linker to be used should be updated to their `x86_64-nacl` counterparts with the given lines of code:
 
 `export CC=x86_64-nacl-gcc`
@@ -58,7 +59,11 @@ Lastly, the path variable should be set with:
 
 `export PATH="/usr/bin:/usr/sbin:/bin:/sbin:$PATH"`
 
+### 2) Configuration:
 
+After the relevant variables are set, the configuration process should be handled with the given command in `bootstrap_nacl`:
 
-### 2) 
+`./<relative_path_of_the_configure_file>/configure <configuration_specific_vartiable_exports> <configuration_flags> --host=x86_64-nacl "$@"`
+
+Here, the <configuration_specific_vartiable_exports> and <configuration_flags> parts are to be determined according to the functionality wanted and should be improved with the debugging of the `bootstrap_nacl` file.
 
