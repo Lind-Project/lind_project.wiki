@@ -59,11 +59,15 @@ Lastly, the path variable should be set with:
 
 `export PATH="/usr/bin:/usr/sbin:/bin:/sbin:$PATH"`
 
-### 2) Configuration:
+### 2) Configuration Process:
 
 After the relevant variables are set, the configuration process should be handled with the given command in `bootstrap_nacl`:
 
 `./<relative_path_of_the_configure_file>/configure <configuration_specific_vartiable_exports> <configuration_flags> --host=x86_64-nacl "$@"`
 
 Here, the <configuration_specific_vartiable_exports> and <configuration_flags> parts are to be determined according to the functionality wanted and should be improved with the debugging of the `bootstrap_nacl` file.
+
+<configuration_flags> are especially important for the errors denoting the unavailability of certain libraries in the lin system. These are frequent types of errors and can be solved by either denoting the omitting of the library with the `--without_library` flag or the introduction of the ai library to the lind system.
+
+
 
