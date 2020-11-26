@@ -77,7 +77,7 @@ Here, the <configuration_specific_vartiable_exports> and <configuration_flags> p
 
 The `bootstrap_nacl` file should also include a `make` command at the end. As simple as the command is, it can sometimes require some filesystem operation beforehand (after configuration) in order to succeed (see step 4). With this, the bootstrap file should look like:
 
-`<variable_devlerations>`
+`<variable_declerations>`
 
 `<configuration>`
 
@@ -93,4 +93,22 @@ The first step in approaching these problems should be the validation of the sou
 
 If the source code is intact, the problem likely arises from a bug in the source application. These problems can sometimes be solved by creating empty dummy files with the required names, although this should not be assumed to be a general solution. At this stage, a careful program-specific debugging process is necessary.
 
-### 5) Source Code changes:
+### 5) Source Code Changes:
+
+Sometimes, the `x86_64-nacl` compiler may not be able to complete the compilation processes, giving syntax errors. This usually requires small changes in the relevant source code files. Mostly, the required changes are mild. The problem can usually be solved with  `#ifndef`, `#define`, `#endif` blocks.
+
+### Common Errors:
+
+* Some applications only accept specific cross-compilation hosts (in config flags) supported by the developers. In these cases, a good strategy is to select a UNIX-based system and denote it as the host, while keeping the `nacl` system variable declarations.
+
+
+* Some applications do not officially support cross-compilation, and therefore their configure files do not accept host system names. Omitting the flag should not cause a problem in these cases, but these applications can have other problems. Two of which are explained below:
+
+
+* Some applications will be built to run their built libraries during the `make` process. This will fail as the binaries are built to be run on the lind system, not on the machine on which we build the application. The solution to this problem is application-specific. 
+
+**Sometimes, the application does not actually need the running of these binaries for the build process. In these cases, this problem can be solved with specific configure flags restricting the running of built binaries if such an option is present.
+
+**Sometimes, the binaries can be essential parts of this build process. A possible solution to this is to first build a native version of the application, use filesystem operations to copy these files to our main build path, and re-run the make command. This will allow for `make` to run natively compiled binaries. See the build process of Python (explained above) for an example.
+
+*
