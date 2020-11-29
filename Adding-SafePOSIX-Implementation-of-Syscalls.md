@@ -40,6 +40,7 @@ This file is where RPC is accepted and syscalls are delivered to the dispatcher.
 
 To match the syscall with its Lind implementation, add a new pairing here:
 - `nacl_repy/seattlelib/dispatcher.repy`
+It is important that the number assigned to the system call here matches the one assigned in GlibC.
 
 Add the syscall's Lind implementation here:
 - `nacl_repy/seattlelib/lind_fs_calls.py` OR
