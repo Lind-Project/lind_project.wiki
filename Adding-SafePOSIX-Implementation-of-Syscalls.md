@@ -95,6 +95,9 @@ For development path 2:
 
 ### Native Client
 
+- `native_client/src/trusted/service_runtime/include/bits/nacl_syscalls.h
+- `native_client/src/trusted/service_runtime/nacl_syscall_handlers_gen.py`
+
 - `native_client/src/trusted/service_runtime/nacl_syscall_common.h`
 - `native_client/src/trusted/service_runtime/nacl_syscall_common.c`
 
