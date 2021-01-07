@@ -1,5 +1,5 @@
 # Development Cycle:
-There are two main paths that can be taken in implementing a new system call, defined in the Native Client section. In both these paths, a system call is defined in `Lind_GlibC`.
+Two main paths can be taken in implementing a new system call, defined in the Native Client section. In both these paths, a system call is defined in `Lind_GlibC`.
 
 ## GlibC (Lind_GlibC)
 
@@ -29,7 +29,7 @@ The changes needed to be done in the Native Client is completely dependent on th
 
 ### 1) Using native_client as a relay:
 
-In this path, the NACL_SYSCALL(lind_api) reaches the `NaClSysLindSyscall` function in `native_client/src/trusted/service_runtime/lind_syscalls.c` file directly. In this function; the parameters are parsed and are combined with the cage_id. Then, the `CallPythonFunc` function in `native_client/src/shared/platform/lind_platform.c` is called with the proper parameters. This function carries out the RPC, directly relaying the system call number coming from GlibC to the RePy alongside the proper arguments format.
+In this path, the `NACL_SYSCALL(lind_api)` reaches the `NaClSysLindSyscall` function in `native_client/src/trusted/service_runtime/lind_syscalls.c` file directly. In this function; the parameters are parsed and are combined with the `cage_id`. Then, the `CallPythonFunc` function in `native_client/src/shared/platform/lind_platform.c` is called with the proper parameters. This function carries out the RPC, directly relaying the system call number coming from GlibC to the RePy alongside the proper arguments format.
 
 No changes are necessary for any of the files in Native Client for this path.
 
@@ -39,9 +39,9 @@ First, the name of the implemented syscall in GlibC should be defined as the num
 
 Then, the `NACL_SYSCALL` being implemented should be added to the `SYSCALL_LIST` in `native_client/src/trusted/service_runtime/nacl_syscall_handlers_gen.py`, denoting the inputs used and linking the name on the GlibC side to the syscall name in NaCl.
 
-Then, the referred NaCl function should be defined in `native_client/src/trusted/service_runtime/nacl_syscall_common.h` and implemented in `native_client/src/trusted/service_runtime/nacl_syscall_common.c`. In the implementation here, the necessary security check should be made, and parsing of information that must be one in C must be carried out. Then, a call must be made to one of the functions pointed by the NaClDescVtbl (more information available at `native_client/src/trusted/desc/nacl_desc_base.h `). Such a call goes through many loops but finally lands on the functions calling the Posix implementations. Then, the result should be parsed and returned in the proper format.
+Then, the referred NaCl function should be defined in `native_client/src/trusted/service_runtime/nacl_syscall_common.h` and implemented in `native_client/src/trusted/service_runtime/nacl_syscall_common.c`. In the implementation here, the necessary security check should be made, and parsing of information that must be one in C must be carried out. Then, a call must be made to one of the functions pointed by the `NaClDescVtbl` (more information available at `native_client/src/trusted/desc/nacl_desc_base.h `). Such a call goes through many loops but finally lands on the functions calling the Posix implementations. Then, the result should be parsed and returned in the proper format.
  
-Lastly, the implementation of functions linking the NaCl to Posix should be made. For this, functions ith the name lind_X (for a syscall named X) should be defined in `native_client/src/shared/platform/lind_platform.h` that include their standard parameters and the cage id. Also, macros for the name of the syscalls (`LIND_safe_fs_X` / `LIND_safe_net_X`) should be defined here to match the numbers assigned to the GlibC/NaCl macros.
+Lastly, the implementation of functions linking the NaCl to Posix should be made. For this, functions with the name `lind_X` (for a syscall named X) should be defined in `native_client/src/shared/platform/lind_platform.h` that include their standard parameters and the cage id. Also, macros for the name of the syscalls (`LIND_safe_fs_X` / `LIND_safe_net_X`) should be defined here to match the numbers assigned to the GlibC/NaCl macros.
 
 These functions shouldthen be implemented in `src/shared/platform/lind_platform.c`. The general format for these functions is as follows:
 
@@ -64,7 +64,7 @@ This file is where RPC is accepted and syscalls are delivered to the dispatcher.
 To match the syscall with its Lind implementation, add a new pairing here:
 - `nacl_repy/seattlelib/dispatcher.repy`
 
-It is important that the number assigned to the system call here matches the one assigned in GlibC.
+The number assigned to the system call here must match the one assigned in GlibC.
 
 Add the syscall's Lind implementation here:
 - `nacl_repy/seattlelib/lind_fs_calls.py` OR
