@@ -46,19 +46,19 @@ Lastly, the implementation of functions linking the NaCl to Posix should be made
 These functions shouldthen be implemented in `src/shared/platform/lind_platform.c`. The general format for these functions is as follows:
 
 
-<type> function (<parameters>, cageid) {
+`<type> function (<parameters>, cageid) {`
 
-    LIND_API_PART1;
+`   LIND_API_PART1;`
 
-    callArgs = Py_BuildValue("(<format_of_the_function_parameters>)", LIND_safe_fs_X, <parameters>, cageid);
+`    callArgs = Py_BuildValue("(<format_of_the_function_parameters>)", LIND_safe_fs_X, <parameters>, cageid);`
 
-    LIND_API_PART2;
+`    LIND_API_PART2;`
 
-    <COPY_DATA operations for return values>
+`    <COPY_DATA operations for return values>`
 
-    LIND_API_PART3;
+`    LIND_API_PART3;`
 
-}
+`}`
 
 
 ## Repy + SafePOSIX:
