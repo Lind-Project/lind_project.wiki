@@ -3,7 +3,7 @@ Two main paths can be taken in implementing a new system call, defined in the Na
 
 ## GlibC (Lind_GlibC)
 
-We customize the NaCl C compiler in GlibC to identify the system calls we implement in Lind and link any further references to our implementations.
+We customize the Standard C library used by the NaCl C compiler in GlibC to identify the system calls we implement in Lind and link any further references to our implementations.
 
 First, a file in `Lind_GlibC/sysdeps/nacl/` named `X.c` should be created for a system call X. In this file, a function to implement the system call should be defined with the name `__X`. This definition should be followed by `weak_alias (__X, X)` to denote the reference. (Aditional references can also be added here)
 
