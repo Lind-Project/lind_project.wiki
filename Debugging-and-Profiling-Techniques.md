@@ -25,7 +25,7 @@ You can find the library pc by subtracting the given program pc from the offset 
 
 Find your relative glibc load address as detailed in the previous section. The easiest way to do this is run the program with high verbosity and break on NaClSysOpen. You'll eventually see an open of libc such as `/lib/glibc/libc.so.990e7c45`. Note the FD it yields, and look down the log a bit to see a corresponding mmap using that FD number. Where this maps is the relative address. You should also note the offset it uses.
 
-Find the text address of your glibc by using `readelf`. ie. `readelf /lib/glibc/libc.so.990e7c45`. Note the text adddress with the offset you just recorded subtracted. IE if the text address is 0x0010700, and your offset is 0x0010000, use 0x700.
+Find the text address of your glibc by using `readelf`. ie. `readelf -S /lib/glibc/libc.so.990e7c45`. Note the text adddress with the offset you just recorded subtracted. IE if the text address is 0x0010700, and your offset is 0x0010000, use 0x700.
 
 Now combine the base address for the cage you're failing in, the relative glibc address, and the modified text address. Ie a base address of 0x4d2b00000000, a relative glibc address of 0x011f0000, and a text address of 0x700 would yield an address of 0x4d2b011f0700.
 
