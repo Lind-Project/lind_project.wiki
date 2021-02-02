@@ -5,7 +5,9 @@ Two main paths can be taken in implementing a new system call, defined in the Na
 
 We customize the Standard C library used by the NaCl C compiler in GlibC to identify the system calls we implement in Lind and link any further references to our implementations.
 
-First, a file in `Lind_GlibC/sysdeps/nacl/` named `X.c` should be created for a system call X. In this file, a function to implement the system call should be defined with the name `__X`. This definition should be followed by `weak_alias (__X, X)` to denote the reference. (Aditional references can also be added here)
+First, a file in `Lind_GlibC/sysdeps/nacl/` named `X.c` should be created for a system call X. In this file, a function to implement the system call should be defined with the name `__X`. This definition should be followed by `weak_alias (__X, X)` to denote the reference. `libc_hidden_def(__X)` should also be used here if the header file for the function has `libc_hidden_proto(__X)`. (Aditional references can also be added here)
+
+One can also choose to add both `libc_hidden_proto` and `libc_hidden_def` to the relevant files if `libc_hidden_proto` is not present in the header. For the functionality of these functions, one can look at the [`libc-symbols.h`](https://code.woboq.org/userspace/glibc/include/libc-symbols.h.html) file of the original Glibc source code. 
 
 This file's full path (`sysdeps/nacl/X.c`) should then be added to the `override_list` in `make_sysd_rules.py` to make sure that this function is used.
 
@@ -46,7 +48,7 @@ Lastly, the implementation of functions linking the NaCl to Posix should be made
 These functions shouldthen be implemented in `src/shared/platform/lind_platform.c`. The general format for these functions is as follows:
 
 
-`<type> function (<parameters>, cageid) {`
+`<type> function (<parameters and return_variables>, cageid) {`
 
 `   LIND_API_PART1;`
 
