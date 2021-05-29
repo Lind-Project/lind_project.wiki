@@ -55,7 +55,7 @@ Further information will be added here shortly. For the time being, changes in t
 
 https://github.com/Lind-Project/native_client/blob/develop/src/trusted/service_runtime/lind_syscalls.c
 
-This file can be left untouched. The contents of this file are mainly important to see the hooks used for pre/post-processing and cleanup for every syscall. The macros and hook functions are therefore relevant for the task of moving syscalls. A summary of the relevant information can be found at https://docs.google.com/document/d/1eQNzDjIALaQ2R94gxeVRZP4Usktiq32vDkTnbiwapZc/edit?ts=608b0f8d#heading=h.auo4xy3dw5s2, which i not enough for implementation purposes but can still convey the general scheme and ideas.
+This file can be left untouched. The contents of this file are mainly important to see the hooks used for pre/post-processing and cleanup for every syscall. The macros and hook functions are therefore relevant for the task of moving syscalls. A summary of the relevant information can be found at https://docs.google.com/document/d/1eQNzDjIALaQ2R94gxeVRZP4Usktiq32vDkTnbiwapZc/edit?ts=608b0f8d#heading=h.auo4xy3dw5s2, which is not enough for implementation purposes but can still convey the general scheme and ideas.
 
 ## Repy + SafePOSIX:
 
