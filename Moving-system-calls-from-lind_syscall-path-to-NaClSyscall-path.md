@@ -6,7 +6,7 @@ This wiki is aimed to provide a general guide for the transition of syscalls to 
 For more information about the implementation of syscalls, see: https://github.com/Lind-Project/lind_project/wiki/Adding-SafePOSIX-Implementation-of-Syscalls
 
 ## GlibC (Lind_GlibC)
-Here, the main task is to reach out to NaCl in irt_syscalls.c with the NACL_SYSCALL functionality rather than in nacl_syscall_common.c. For this, there are 5 files of interest:
+Here, the main task is to reach out to NaCl in irt_syscalls.c with the NACL_SYSCALL functionality rather than in nacl_syscall_common.c. For this, there are 6 files of interest:
 
 **elf/Versions**: Here, the related "lind_X" declaration must be deleted, and the relevant "__nacl_irt_X" call must be added if not already present.
 
@@ -18,6 +18,7 @@ Here, the main task is to reach out to NaCl in irt_syscalls.c with the NACL_SYSC
 
 **sysdeps/nacl/lind_syscalls.c**: Here, the previously used lind_X function implementations must be deleted.
 
+**sysdeps/nacl/X.c**: Some syscalls already refer directly to irt_syscalls.c from these main files, and no change is needed here for those cases. For the syscalls that skip irt_syscalls.c and direct directly not the lind_syscalls implementations must be changed to direct to the new function in the irt_syscalls.c path instead.
 
 ## Native Client (native_client)
 
