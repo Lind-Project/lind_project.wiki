@@ -10,21 +10,50 @@ Here, the main task is to reach out to NaCl in irt_syscalls.c with the NACL_SYSC
 
 **elf/Versions**: Here, the related "lind_X" declaration must be deleted, and the relevant "__nacl_irt_X" call must be added if not already present.
 
+---------------
+
 **sysdeps/nacl/nacl_syscalls.h**: A NaCl syscall number must be assigned to the syscall and a relevant function must be defined just like in the examples.
 
+---------------
+
 **sysdeps/nacl/irt_syscalls.c**: A nacl_irt_X call must be implemented here that calls NACL_SYSCALL(X) if not already present. In the case of syscalls where such a function is present, the change of lind_X(...) to  NACL_SYSCALL(X) (...) should be enough.
+
+---------------
 
 **sysdeps/nacl/lind_syscalls.h**: Here, the previously used syscall numbers in the lind_syscall path and the definition of the related lind_X function must be deleted.
 
 **sysdeps/nacl/lind_syscalls.c**: Here, the previously used lind_X function implementations must be deleted.
 
+---------------
+
 **sysdeps/nacl/X.c**: Some syscalls already refer directly to irt_syscalls.c from these main files, and no change is needed here for those cases. For the syscalls that skip irt_syscalls.c and direct directly not the lind_syscalls, implementations must be changed to direct to the new function in the irt_syscalls.c path instead.
 
 ## Native Client (native_client)
 
-Further information will be added here shortly. For the time being, changes in the examples can be examined.
+Further information will be added here shortly. For the time being, changes in the examples can be examined. Relevant files:
+
+
+**src/shared/platform/lind_platform.h**:
+
+**src/shared/platform/lind_platform.c**:
+
+---------------
+
+**src/trusted/service_runtime/include/bits/nacl_syscalls.h **:
+
+---------------
+
+**src/trusted/service_runtime/nacl_syscall_common.h**:
+
+**src/trusted/service_runtime/nacl_syscall_common.c **:
+
+---------------
 
 **src/trusted/service_runtime/nacl_syscall_handlers_gen.py**: The new function to be used (NACL_sys_X) should be added here just like in examples.
+
+Reference file for lind_syscall implementations:
+
+https://github.com/Lind-Project/native_client/blob/develop/src/trusted/service_runtime/lind_syscalls.c#L702
 
 ## Repy + SafePOSIX:
 
@@ -36,7 +65,5 @@ For more information about which syscalls are implemented where, and what the po
 The syscall path unification is carried out in the "unified_syscalls" branches of GlibC, NaCl, and Repy. The same branch in "lind_project" contains the test cases added for these developments.
 
 ## Example 1 - gethostname()
-
-
 
 ## Example 2 - socket()
