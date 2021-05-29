@@ -39,13 +39,13 @@ Further information will be added here shortly. For the time being, changes in t
 
 ---------------
 
-**src/trusted/service_runtime/include/bits/nacl_syscalls.h **:
+**src/trusted/service_runtime/include/bits/nacl_syscalls.h**:
 
 ---------------
 
 **src/trusted/service_runtime/nacl_syscall_common.h**:
 
-**src/trusted/service_runtime/nacl_syscall_common.c **:
+**src/trusted/service_runtime/nacl_syscall_common.c**:
 
 ---------------
 
@@ -53,7 +53,7 @@ Further information will be added here shortly. For the time being, changes in t
 
 Reference file for lind_syscall implementations:
 
-https://github.com/Lind-Project/native_client/blob/develop/src/trusted/service_runtime/lind_syscalls.c#L702
+https://github.com/Lind-Project/native_client/blob/develop/src/trusted/service_runtime/lind_syscalls.c
 
 ## Repy + SafePOSIX:
 
