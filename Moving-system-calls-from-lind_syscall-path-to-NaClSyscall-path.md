@@ -18,7 +18,7 @@ Here, the main task is to reach out to NaCl in irt_syscalls.c with the NACL_SYSC
 
 **sysdeps/nacl/lind_syscalls.c**: Here, the previously used lind_X function implementations must be deleted.
 
-**sysdeps/nacl/X.c**: Some syscalls already refer directly to irt_syscalls.c from these main files, and no change is needed here for those cases. For the syscalls that skip irt_syscalls.c and direct directly not the lind_syscalls implementations must be changed to direct to the new function in the irt_syscalls.c path instead.
+**sysdeps/nacl/X.c**: Some syscalls already refer directly to irt_syscalls.c from these main files, and no change is needed here for those cases. For the syscalls that skip irt_syscalls.c and direct directly not the lind_syscalls, implementations must be changed to direct to the new function in the irt_syscalls.c path instead.
 
 ## Native Client (native_client)
 
