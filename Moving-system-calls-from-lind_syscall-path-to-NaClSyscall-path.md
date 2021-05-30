@@ -75,6 +75,6 @@ For more information about which syscalls are implemented where, and what the po
 # Examples
 The syscall path unification is carried out in the "unified_syscalls" branches of GlibC, NaCl, and Repy. The same branch in "lind_project" contains the test cases added for these developments.
 
-## Example 1 - gethostname()
+## Example 1 - gethostname(): This is a  simple function whose implementation did not require the implementation of hooks at nacl_syscall_common.c. The implementation of this syscall can be studied to see the general structure.
 
-## Example 2 - socket()
+## Example 2 - socket(): This is a more complicated function whose implementation required the implementation of both a pre-hook and a post-hook at nacl_syscall_common.c. The implementation of this syscall can be studied to see how hooks in lind_syscalls.c can be translated to nacl_syscall_common.c.
