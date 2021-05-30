@@ -5,6 +5,8 @@ This wiki is aimed to provide a general guide for the transition of syscalls to 
 
 For more information about the implementation of syscalls, see: https://github.com/Lind-Project/lind_project/wiki/Adding-SafePOSIX-Implementation-of-Syscalls
 
+Please note that the letter X will be used as a generic name for the syscall to be moved/implemented. (NACL_sys_X, lind_X, X.c, ...)
+
 ## GlibC (Lind_GlibC)
 Here, the main task is to reach out to NaCl in irt_syscalls.c with the NACL_SYSCALL functionality rather than in nacl_syscall_common.c. For this, there are 6 files of interest:
 
@@ -12,7 +14,7 @@ Here, the main task is to reach out to NaCl in irt_syscalls.c with the NACL_SYSC
 
 ---------------
 
-**sysdeps/nacl/nacl_syscalls.h**: A NaCl syscall number must be assigned to the syscall and a relevant function must be defined just like in the examples.
+**sysdeps/nacl/nacl_syscalls.h**: A NaCl syscall number must be assigned to the syscall (NACL_sys_X) and a relevant function must be defined just like in the examples.
 
 ---------------
 
@@ -33,23 +35,33 @@ Here, the main task is to reach out to NaCl in irt_syscalls.c with the NACL_SYSC
 Further information will be added here shortly. For the time being, changes in the examples can be examined. Relevant files:
 
 
-**src/shared/platform/lind_platform.h**:
+**src/shared/platform/lind_platform.h**: Here, the function needed to undertake the RPC (lind_X) must be defined. Also, a macro "LIND_safe_<T>_X" (where "<T>" can be sys/net/fs) should be defined as an integer signifying the syscall number to be recognized on the other end of POSIX RPC. For ease of maintenance in the future, it is recommended that this syscall number is the same as the one used for NACL_sys_X.
 
-**src/shared/platform/lind_platform.c**:
 
----------------
+**src/shared/platform/lind_platform.c**: Here, the function needed to undertake the RPC (lind_X) must be implemented. This is straightforward and requires the calling of "LIND_API_PART.." macros, the definition of "callArgs", and the optional copying of returned data into a buffer if the information is to be copied to a given buffer (COPY_DATA(..., ...)). Please see the wiki page about syscall implementation for more information.
 
-**src/trusted/service_runtime/include/bits/nacl_syscalls.h**:
 
 ---------------
 
-**src/trusted/service_runtime/nacl_syscall_common.h**:
-
-**src/trusted/service_runtime/nacl_syscall_common.c**:
+**src/trusted/service_runtime/include/bits/nacl_syscalls.h**: A NaCl syscall number must be assigned to the syscall (NACL_sys_X) to match the GlibC counterpart.
 
 ---------------
 
-**src/trusted/service_runtime/nacl_syscall_handlers_gen.py**: The new function to be used (NACL_sys_X) should be added here just like in examples.
+**src/trusted/service_runtime/nacl_syscall_common.h**:  Here, the function NaClSysX must be defined to match the structure defined in nacl_syscall_handlers_gen.py (explained below.) 
+
+**src/trusted/service_runtime/nacl_syscall_common.c**: Here, the function NaClSysX must be implemented. Such a function should:
+
+1) Print out NaCl logs for debugging purposes: Every function should at least log the cage id, input variables, and syscall name. 
+
+2) Define, build, and delete needed variables/structures and carry out needed memory manipulations to imitate the effects of hooks in lind_syscalls.c if they are required for the specific syscall. Here, it is best to translate the functionality of the macros/functions used in lind_syscalls.c without defining those macros explicitly for simplicity of maintenance.
+
+3) Call the function that handles the POSIX RPC: A call must be made to one of the functions pointed by the NaClDescVtbl (more information available at native_client/src/trusted/desc/nacl_desc_base.h ) if the syscall is related to one of the functions pointed there. Such a call goes through many loops but finally lands on the functions calling the Posix implementations. Otherwise, a direct calling of "lind_" functions lind_platform.h/lind_platform.c should be carried out.
+
+4) Make necessary checks for memory and resource access issues and RPC errors and return the relevant error codes.
+
+---------------
+
+**src/trusted/service_runtime/nacl_syscall_handlers_gen.py**: The new function to be used should be described here just like in examples (NACL_sys_X, NaClSysX, ... inputs ...).
 
 ### Reference file for lind_syscall implementations:
 
