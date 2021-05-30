@@ -52,7 +52,7 @@ Here, the main task is to reach out to NaCl in irt_syscalls.c with the NACL_SYSC
 
 2) Define, build, and delete needed variables/structures and carry out needed memory manipulations to imitate the effects of hooks in lind_syscalls.c if they are required for the specific syscall. Here, it is best to translate the functionality of the macros/functions used in lind_syscalls.c without defining those macros explicitly for simplicity of maintenance.
 
-3) Call the function that handles the POSIX RPC: A call must be made to one of the functions pointed by the NaClDescVtbl (more information available at native_client/src/trusted/desc/nacl_desc_base.h ) if the syscall is related to one of the functions pointed there. Such a call goes through many loops but finally lands on the functions calling the Posix implementations. Otherwise, a direct calling of "lind_" functions lind_platform.h/lind_platform.c should be carried out.
+3) Call the function that handles the POSIX RPC: A call must be made to one of the functions pointed by the NaClDescVtbl (more information available at native_client/src/trusted/desc/nacl_desc_base.h ) if the syscall is related to one of the functions pointed there. Such a call goes through many loops but finally lands on the functions calling the Posix implementations. Otherwise, a direct calling of the "lind_X" function from lind_platform.c should be carried out.
 
 4) Make necessary checks for memory and resource access issues and RPC errors and return the relevant error codes.
 
