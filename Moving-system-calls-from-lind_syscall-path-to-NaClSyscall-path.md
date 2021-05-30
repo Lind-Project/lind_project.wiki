@@ -32,9 +32,6 @@ Here, the main task is to reach out to NaCl in irt_syscalls.c with the NACL_SYSC
 
 ## Native Client (native_client)
 
-Further information will be added here shortly. For the time being, changes in the examples can be examined. Relevant files:
-
-
 **src/shared/platform/lind_platform.h**: Here, the function needed to undertake the RPC (lind_X) must be defined. Also, a macro "LIND_safe_<T>_X" (where "<T>" can be sys/net/fs) should be defined as an integer signifying the syscall number to be recognized on the other end of POSIX RPC. For ease of maintenance in the future, it is recommended that this syscall number is the same as the one used for NACL_sys_X.
 
 
