@@ -64,7 +64,7 @@ You may need to update the database using:
 1. clone from the git repo here: https://aur.archlinux.org/rr.git
 2. cd into that directory
 3. makepkg -sci
-4. sudo pacman -U *.pkg.tar.*
+4. sudo pacman -U \*.pkg.tar.\*
 
 **Using RR**
 
