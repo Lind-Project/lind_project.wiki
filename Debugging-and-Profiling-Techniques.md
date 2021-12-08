@@ -61,13 +61,10 @@ You may need to update the database using:
 
 **Installation**
 
-Clone the `rr` [repository from GitHub.](https://github.com/mozilla/rr) into your home folder. I'm using the `lind_project` folder in this example.
-
-Alongside of that directory create a build directory and cd into it.
-`$ mkdir build && cd build`
-Then run `cmake on the rr folder, and finally run `make`
-`$ cmake ../rr`
-`$ make -j 16`
+1. clone from the git repo here: https://aur.archlinux.org/rr.git
+2. cd into that directory
+3. makepkg -sci
+4. sudo pacman -U *.pkg.tar.*
 
 **Using RR**
 
