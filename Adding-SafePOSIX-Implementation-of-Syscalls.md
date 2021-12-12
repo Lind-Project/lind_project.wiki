@@ -5,7 +5,7 @@ Two main paths can be taken in implementing a new system call, defined in the Na
 
 We customize the Standard C library used by the NaCl C compiler in GlibC to identify the system calls we implement in Lind and link any further references to our implementations.
 
-First, a file in `Lind_GlibC/sysdeps/nacl/` named `X.c` should be created for a system call X. In this file, a function to implement the system call should be defined with the name `__X`. This definition should be followed by `weak_alias (__X, X)` to denote the reference. `libc_hidden_def(__X)` should also be used here if the header file for the function has `libc_hidden_proto(__X)`. (Aditional references can also be added here)
+First, a file in `Lind_GlibC/sysdeps/nacl/` named `X.c` should be created for a system call X. In this file, a function to implement the system call should be defined with the name `__X`. This definition should be followed by `weak_alias (__X, X)` to denote the reference. `libc_hidden_def(__X)` should also be used here if the header file for the function has `libc_hidden_proto(__X)`.
 
 One can also choose to add both `libc_hidden_proto` and `libc_hidden_def` to the relevant files if `libc_hidden_proto` is not present in the header. For the functionality of these functions, one can look at the [`libc-symbols.h`](https://code.woboq.org/userspace/glibc/include/libc-symbols.h.html) file of the original Glibc source code. 
 
@@ -63,15 +63,18 @@ These functions shouldthen be implemented in `src/shared/platform/lind_platform.
 `}`
 
 
-## Repy + SafePOSIX:
+## Rust + POSIX:
 
 We implement syscalls here.
 
 This file is where RPC is accepted and syscalls are delivered to the dispatcher. Have the new syscall included here:
-- `nacl_repy/seattlelib/lind_server.mix`
+- `safeposix-rust/src/safeposix/dispatcher.rs`
 
-To match the syscall with its Lind implementation, add a new pairing here:
-- `nacl_repy/seattlelib/dispatcher.repy`
+The number assigned to the system call here must match the one assigned in GlibC.
+Add the syscall's Lind implementation here:
+- `safeposix-rust/src/safeposix/syscalls/fs_calls.rs` 
+OR
+- `safeposix-rust/src/safeposix/syscalls/net_calls.rs` 
 
 The number assigned to the system call here must match the one assigned in GlibC.
 
@@ -79,16 +82,12 @@ Add the syscall's Lind implementation here:
 - `nacl_repy/seattlelib/lind_fs_calls.py` OR
 - `nacl_repy/seattlelib/lind_net_calls.py`
 
-In this directory, you will also need to create a new `.repy` file that will act as the syscall's handler. There you do any mandatory checking and, after the syscall is implemented, pack the result back to NaCl.
-
 ## Important files (for a system call X):
 
 ### GlibC
 
 - `Lind-GlibC/sysdeps/nacl/X.c`
-
 - `Lind-GlibC/make_sysd_rules.py`
-
 - `Lind-GlibC/elf/Versions`
 
 For development path 1:
@@ -106,26 +105,18 @@ For development path 2:
 
 - `native_client/src/trusted/service_runtime/include/bits/nacl_syscalls.h`
 - `native_client/src/trusted/service_runtime/nacl_syscall_handlers_gen.py`
-
-- `native_client/src/trusted/service_runtime/nacl_syscall_common.h`
 - `native_client/src/trusted/service_runtime/nacl_syscall_common.c`
-
-- `native_client/src/shared/platform/lind_platform.h`
+- `native_client/src/trusted/service_runtime/nacl_syscall_common.h`
 - `native_client/src/shared/platform/lind_platform.c`
+- `native_client/src/shared/platform/lind_platform.h`
 
 For reference: 
 - `native_client/src/trusted/desc/nacl_desc_base.h `
-
-- `native_client/src/trusted/service_runtime/lind_syscalls.h`
 - `native_client/src/trusted/service_runtime/lind_syscalls.c`
+- `native_client/src/trusted/service_runtime/lind_syscalls.h`
 
-### Repy + SafePOSIX
+### Rust + POSIX
 
-- `nacl_repy/seattlelib/X.repy`
-
-- `nacl_repy/seattlelib/lind_server.mix`
-
-- `nacl_repy/seattlelib/dispatcher.repy`
-
-- `nacl_repy/seattlelib/lind_fs_calls.py`
-- `nacl_repy/seattlelib/lind_net_calls.py`
+- `safeposix-rust/src/safeposix/dispatcher.rs`
+- `safeposix-rust/src/safeposix/syscalls/fs_calls.rs`
+- `safeposix-rust/src/safeposix/syscalls/net_calls.rs`
