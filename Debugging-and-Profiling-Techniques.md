@@ -8,6 +8,9 @@ We're able to debug any trusted code from Native Client using gdb. This can be d
 4. In GDB, set your breakpoints and run via `-r` with the arguments you would have supplied to Lind.
 ie. `r -a -- "/lib/glibc/runnable-ld.so" --library-path "/lib/glibc" /hello.nexe`
 
+To enable debug symbols when compiling RustPOSIX set this environment variable:
+`export DEBUG_RUSTPOSIX=true`
+
 ## Tracing Untrusted Code Faults via the PC
 
 When an error occurs in Untrusted code, Lind supplies a message such as:
