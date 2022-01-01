@@ -65,7 +65,7 @@ These functions shouldthen be implemented in `src/shared/platform/lind_platform.
 
 ## Rust + POSIX:
 
-We implement syscalls here.
+We implement syscalls here. For more details about SafePOSIX-Rust interface, please check the [SafePOSIX wiki](https://github.com/Lind-Project/safeposix-rust/wiki).
 
 This file is where RPC is accepted and syscalls are delivered to the dispatcher. Have the new syscall included here:
 - `safeposix-rust/src/safeposix/dispatcher.rs`
