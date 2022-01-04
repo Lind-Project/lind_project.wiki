@@ -3,7 +3,7 @@
 We're able to debug any trusted code from Native Client using gdb. This can be done with the following steps
 
 1. Build Lind via `make`
-2. Navigate to `lind/repy/repy`
+2. Navigate to `lind/lindenv/fs`
 3. Run gdb on the sel_ldr in the bin directory ie `gdb ../bin/sel_ldr`
 4. In GDB, set your breakpoints and run via `-r` with the arguments you would have supplied to Lind.
 ie. `r -a -- "/lib/glibc/runnable-ld.so" --library-path "/lib/glibc" /hello.nexe`
