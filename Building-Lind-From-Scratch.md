@@ -4,17 +4,22 @@ Currently, it's much easier to run Lind using the pre-built docker images via do
 
 Alternatively, you can build a docker image yourself by recursively cloning the `lind_project` repository, and running `make latest`.
 
+For detailed instructions for building on Docker: https://github.com/Lind-Project/lind_project/wiki/Installing-and-Running-Lind#installation
 
 ## Build Script Dependencies
 
-If you decide to instead build Lind on your host system, the following
-dependencies are required:
-
+If you decide to instead build Lind on your host system, the following dependencies are required:
 * gcc
 * clang
 * python2
-* python2-virtualenv
-        - You can install using `pip2 install --user virtualenv` or through your distribution's package manager.
+* Rust (rustup, nightly)
+
+Install rustup, and switch to `nightly`:
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+rustup toolchain install nightly
+rustup default nightly
+```
 
 We are currently attempting to fix our build of `glibc` to use modern tooling, until then we need to use earlier versions of `make` and `texinfo`.
 
@@ -26,43 +31,35 @@ found in `docker/pkgs.tar.xz`
 
 ## Usage
 
-Clone the [main Lind repository](https://github.com/Lind-Project/lind_project) to `~/lind_project`, install the python
-dependencies using `pip2 install --user virtualenv`, and then run `make` from the home directory. This will give you various build options.
-
-
-Under the hood, `make` calls `./src/mklind`
-to start the build script using the default environment.
+Clone the [main Lind repository](https://github.com/Lind-Project/lind_project) to `~/lind_project`, install the python dependencies using `pip2 install --user virtualenv`, and then run `make` from the home directory. This will give you various build options.
+```bash
+git clone https://github.com/Lind-Project/lind_project.git ~/lind_project
+pip install -r requirements.txt
+```
+Under the hood, make calls `./src/mklind` to start the build script using the default environment.
 
 ```bash
 ./mklind [-ehv] [targets]
 ```
 
-#### Options
-
-        -e      Use custom environment instead of defaults for directory paths.
-        -h      Display this help.
-        -q      Silent build (only errors are printed).
-        -v      Display script version.
+####  Options
+    -e      Use custom environment instead of defaults for directory paths.
+    -h      Display this help.
+    -q      Silent build (only errors are printed).
+    -v      Display script version.
 
 #### Custom Environment
-
 The default environment of `./mklind` consists of
 
 ```bash
 export LIND_PREFIX="$HOME"
 export LIND_BASE="$LIND_PREFIX/lind_project"
 export LIND_SRC="$LIND_BASE/lind"
-export LIND_MONITOR="$LIND_BASE/reference_monitor"
-export REPY_PATH="$LIND_SRC/repy"
 export NACL_SDK_ROOT="$REPY_PATH/sdk"
 export PYTHON="python2"
 export PNACLPYTHON="python2"
-export LD_LIBRARY_PATH="/lib/glibc"
+export LD_LIBRARY_PATH="/home/lind/lind_project/lind/lindenv/:/lib/glibc:"
 ```
 
 as the default set of sane paths for the build.
-
-You can also export these environment variables yourself and use `./mklind`
-with the `-e` flag to use custom paths for the build.
-
-##### n.b. `LD_LIBRARY_PATH` needs to be set to `/lib/glibc` unless you are modifying the target directory for Repy's modified glibc toolchain installation.
+You can also export these environment variables yourself and use `./mklind` with the `-e` flag to use custom paths for the build.
