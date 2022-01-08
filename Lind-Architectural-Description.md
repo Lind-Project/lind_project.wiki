@@ -69,15 +69,15 @@ The safe system calls are executed via a limited API to request limited resource
 
 **Important Files:**
 
-* safeposix-rust/src/safeposix/
-    * dispatcher.rs (pairing)
+* `safeposix-rust/src/safeposix/`
+    * `dispatcher.rs` (pairing)
         * routes the system call to the appropriate SafePOSIX implementation.
-    * syscalls/
+    * `syscalls/`
         * net
         * Sys
         * fs
-* safeposix-rust/src/interface/
-    * file.rs - filesystem related calls
-    * comm.rs - network related calls
-    * timer.rs - time related calls
-    * misc.rs - locks, serialization, etc.
+* `safeposix-rust/src/interface/`
+    * `file.rs` - filesystem related calls
+    * `comm.rs` - network related calls
+    * `timer.rs` - time related calls
+    * `misc.rs` - locks, serialization, etc.
