@@ -54,6 +54,13 @@ Inside Docker, add the following packages via pacman
 You may need to update the database using: 
 `$ sudo pacman -Syy`
 
+**Pacman Errors**
+You may need to update the archlinux keyring, to do so:
+pacman -S archlinux-keyring
+rm -rf /etc/pacman.d/gnupg/*
+pacman-key --init
+pacman-key --populate archlinux
+
 **Installation**
 
 1. clone from the git repo here: https://aur.archlinux.org/rr.git
