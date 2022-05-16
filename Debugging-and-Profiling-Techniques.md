@@ -55,11 +55,12 @@ You may need to update the database using:
 `$ sudo pacman -Syy`
 
 **Pacman Errors**
+
 You may need to update the archlinux keyring, to do so:
-pacman -S archlinux-keyring
-rm -rf /etc/pacman.d/gnupg/*
-pacman-key --init
-pacman-key --populate archlinux
+`$ sudo pacman -S archlinux-keyring`
+`$ sudo rm -rf /etc/pacman.d/gnupg/*`
+`$ sudo pacman-key --init`
+`$ sudo pacman-key --populate archlinux`
 
 **Installation**
 
