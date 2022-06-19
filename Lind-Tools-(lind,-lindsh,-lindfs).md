@@ -38,10 +38,10 @@ To exit lindsh, run `exit`:
 >> exit
 ```
 
-You will then need to copy the executable into the Lind file system to run using `lind`:
+You can also call cp (via lindfs) to copy programs in lindsh, or run (to run the Lind script):
 ```
-lindfs cp /home/lind/lind_project/tests/test_cases/hello.nexe /hello.nexe
-lind /hello.nexe
+cp /home/lind/lind_project/tests/test_cases/hello.nexe /hello.nexe
+run /hello.nexe
 ```
 
 ## lindfs
