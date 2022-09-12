@@ -34,6 +34,7 @@ found in `docker/pkgs.tar.xz`
 Clone the [main Lind repository](https://github.com/Lind-Project/lind_project) to `~/lind_project`, install the python dependencies using `pip2 install --user virtualenv`, and then run `make` from the home directory. This will give you various build options.
 ```bash
 git clone https://github.com/Lind-Project/lind_project.git ~/lind_project
+cd ~/lind_project
 pip install -r requirements.txt
 ```
 Under the hood, make calls `./src/mklind` to start the build script using the default environment.
