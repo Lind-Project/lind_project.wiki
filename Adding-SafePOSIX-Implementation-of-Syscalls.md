@@ -53,13 +53,9 @@ The number assigned to the system call here must match the one assigned in GlibC
 Add the syscall's Lind implementation here:
 - `safeposix-rust/src/safeposix/syscalls/fs_calls.rs` 
 OR
-- `safeposix-rust/src/safeposix/syscalls/net_calls.rs` 
-
-The number assigned to the system call here must match the one assigned in GlibC.
-
-Add the syscall's Lind implementation here:
-- `nacl_repy/seattlelib/lind_fs_calls.py` OR
-- `nacl_repy/seattlelib/lind_net_calls.py`
+- `safeposix-rust/src/safeposix/syscalls/net_calls.rs`
+OR
+- `safeposix-rust/src/safeposix/syscalls/sys_calls.rs`
 
 ## Important files (for a system call X):
 
