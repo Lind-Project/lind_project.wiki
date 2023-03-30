@@ -4,7 +4,7 @@ We're able to debug any trusted code from Native Client using gdb. This can be d
 1. Build Lind via `make`
 1. Navigate to `lind/lindenv/fs/`
 1. Run rust-gdb on the sel_ldr in the bin directory i.e. `rust-gdb ../bin/sel_ldr`
-1. In GDB, set your breakpoints and run via `-r` with the arguments you would have supplied to Lind. i.e. `r -a -- "/lib/glibc/runnable-ld.so" --library-path "/lib/glibc" /hello.nexe`
+1. In GDB, set your breakpoints and run via `-r` with the arguments you would have supplied to Lind. i.e. `r -a -- "runnable-ld.so" --library-path "/lib/glibc" /hello.nexe`
 
 To enable debug symbols when compiling RustPOSIX set this environment variable: `export DEBUG_RUSTPOSIX=true`
 
@@ -73,7 +73,7 @@ You may need to update the archlinux keyring, to do so:
 
 Like with GDB, we'll need to run this from the `lind/lindenv/fs/` folder. Run the following command to record with RR, where PATH/TO/BUILD is your build folder, and YOUR-NEXE-FILE is the compiled program you want to run. 
 ```bash
-$ ~/PATH/TO/BUILD/bin/rr record ../bin/sel_ldr -a -v -v -v -v -- "/lib/glibc/runnable-ld.so" --library-path "/lib/glibc" /[yourfile.nexe]
+$ ~/PATH/TO/BUILD/bin/rr record ../bin/sel_ldr -a -v -v -v -v -- "runnable-ld.so" --library-path "/lib/glibc" /[yourfile.nexe]
 ```
 
 Now you can replay and debug that recording with RR using: 
