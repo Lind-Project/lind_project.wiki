@@ -7,6 +7,11 @@ This wiki serves to be an architectural map of how Lind functions internally. Th
 
 ![Architecture](https://github.com/Lind-Project/lind_project/blob/ccf457da0427bcb623a36f981b774222872492b0/docs/lind-arch.png)
 
+## Cages
+
+A cage is a representation of a traditional process inside of Lind. It includes the 32-bit memory that is allocated to the cage, as well as data structures that assist in bookkeeping of the cage. These are implemented in both Native Client (NaClApp struct) and RustPOSIX (cage struct).
+
+
 ## Compilation
 
 ### NaCl-GCC + Toolchain
