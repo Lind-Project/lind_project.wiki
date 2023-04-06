@@ -81,19 +81,3 @@ The safe system calls are executed via a limited API to request limited resource
     * `comm.rs` - network related calls
     * `timer.rs` - time related calls
     * `misc.rs` - locks, serialization, etc.
-
-
-## File Descriptors in NaCl
-There are four items that refer to file descriptors:
-* User file descriptor (userfd) which is passed to system call functions as parameter, this is what the running application sees
-* NaCl file descriptor index (naclfd) is the index that the NaCl descriptor struct is in, this is found by indexing the cage table by cage id and userfd
-* NaCl descriptor (NaClDesc) struct pointer are the Desc structs that NaCl uses internally, these are found in each cage’s DescTable
-* Lind file descriptor (lind_fd) is the file descriptor used by RustPOSIX, which is an internal field extracted from inside the NaClDesc
-
-### How the file descriptors are translated
-User file descriptor (userfd) is translated into a NaClDesc using GetDescFromCagetable
-Lindfd (RustPOSIX) is extracted from the NaClDesc using NaClDesc2Lindfd
-
-### The Cage Table (fd_cage_table)
-A 2-dimensional array containing all NaCl_fds which are indexed by the cage number (cage_id) and user_fd.  
-
