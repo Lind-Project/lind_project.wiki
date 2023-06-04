@@ -14,6 +14,7 @@ Creating a new container:
 `cd` intto the `lind_project` directory located at `/home/lind/lind_project`
 
 ##### 3. Pull the latest updates and compile changes
+0. `git pull` at `lind_project`, `src/native_client`, `src/lind_glibc`, and `src/safeposix-rust`
 1. Use the Makefile `make` to see the options menu.
 2. Select `download` to update repositories
 3. Select all files to re-install all of Lind
