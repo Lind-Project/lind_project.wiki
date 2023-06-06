@@ -3,7 +3,7 @@ Lind comes with an automated test suite for testing whether C programs run the s
 In short, the test suite does the following:
 1. It compiles each specified file using both the standard gcc and the NaCl's gcc.
 1. It copies the files compiled with NaCl's gcc into Lind's file system
-1. For each specified file, the version compiled for Lind and the version compiled for native is run, and the outputs are compared. If the file is specified as nondeterministic, the outputs are sent to a python script which makes sure that the Lind compiled one is sane compared to the native one. If any test fails, the exit code of the test suite will be nonzero.
+1. For each specified file, the version compiled for Lind and the version compiled for native is run, and the outputs are compared. If the file is specified as nondeterministic, the outputs are sent to a python script which makes sure that the Lind compiled one is same compared to the native one. If any test fails, the exit code of the test suite will be nonzero.
 
 
 # Using the Test Suite
