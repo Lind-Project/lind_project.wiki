@@ -11,7 +11,7 @@ In short, the test suite does the following:
 Test suite is located under `~/lind_project/tests/test_cases/suite.sh` by default.
 suite.sh should be invoked in the following way:
 
-`./suite.sh [<non-deterministic files>] [-d] <deterministic files>] [-v]`
+`./suite.sh [<non-deterministic files>] [-d <deterministic files>] [-v]`
 
 Deterministic/Non-deterministic C files should be under a newline separated list. For example:
 
