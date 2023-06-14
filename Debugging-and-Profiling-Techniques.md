@@ -3,7 +3,7 @@ We're able to debug any trusted code from Native Client using gdb. This can be d
 
 1. Build Lind via `make`
 1. Navigate to `lind/lindenv/fs/`
-1. Run rust-gdb on the sel_ldr in the bin directory i.e. `rust-gdb ../bin/sel_ldr`
+1. Run rust-gdb on the sel_ldr in the bin directory i.e. `gdb ../bin/sel_ldr`
 1. In GDB, set your breakpoints and run via `-r` with the arguments you would have supplied to Lind. i.e. `r -a -- "runnable-ld.so" --library-path "/lib/glibc" /hello.nexe`
 
 To enable debug symbols when compiling RustPOSIX set this environment variable: `export DEBUG_RUSTPOSIX=true`
