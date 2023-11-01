@@ -19,11 +19,11 @@ Then follow the instructions
 ![Find SSH](https://github.com/Lind-Project/lind_project/blob/vscode-image/docs/VSCode-SSH.png)
 
 
-2. After installation, click the 'Remote Explorer' button located at left toolbar, then click the plus sign ('Add New') next to SSH target. 
+2. After installation, click the `Remote Explorer` button located at left toolbar, then click the plus sign (`Add New`) next to SSH target. 
 
 ![Add Server](https://github.com/Lind-Project/lind_project/blob/vscode-image/docs/VSCode-AddSSH.png)
 
-3. Then type 'ssh [username]@lind-server.engineering.nyu.edu' and connect to the Lind server.
+3. Then type `ssh [username]@lind-server.engineering.nyu.edu` and connect to the Lind server.
 
 ![SSH Connect](https://github.com/Lind-Project/lind_project/blob/vscode-image/docs/VSCode-SSHConnect.png)
 
