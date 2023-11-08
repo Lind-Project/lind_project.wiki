@@ -23,7 +23,7 @@ Then follow the instructions
 
 ![Add Server](https://github.com/Lind-Project/lind_project/blob/vscode-image/docs/VSCode-AddSSH.png)
 
-3. Then type `ssh [username]@lind-server.engineering.nyu.edu` and connect to the Lind server.
+3. Then type `ssh [username]@lind-server.engineering.nyu.edu -A` and connect to the Lind server.
 
 ![SSH Connect](https://github.com/Lind-Project/lind_project/blob/vscode-image/docs/VSCode-SSHConnect.png)
 
