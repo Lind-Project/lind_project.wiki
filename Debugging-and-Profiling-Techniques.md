@@ -8,6 +8,17 @@ We're able to debug any trusted code from Native Client using gdb. This can be d
 
 To enable debug symbols when compiling RustPOSIX set this environment variable: `export DEBUG_RUSTPOSIX=true`
 
+## Tracing Syscalls inside Lind
+
+System Calls that are not simulated inside native_client can be traced by setting 
+1. `export TRACING_ENABLED=1`
+2. make -> rebuild native client
+
+Now the tracing is enabled and by default writes to strace_output.txt located at -> `/home/lind/lind_project/lind/lindenv/fs/`.
+Tracing Falls back to `stderr` incase of issues with opening the destination file.
+Output length of string arguments is limited to 30 characters by default and can be configured inside `native_client/src/trusted/service_runtime/nacl_syscall_strace.c`
+
+
 ## Tracing Untrusted Code Faults via the PC
 
 When an error occurs in Untrusted code, Lind supplies a message such as: `** Signal 11 from untrusted code: pc=2fb4012970e3`
