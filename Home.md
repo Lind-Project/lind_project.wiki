@@ -88,9 +88,18 @@ Code can be broken down into trusted and untrusted. The majority of the untruste
 
 ## **How programs are built and run**
 
-
-
----
-
-
 Lind programs are standard C programs (or anything else gcc compiles to x86); however, they must be compiled with the Native Client GCC implementation, and linked with a special version of glibc built for Lind. The native client gcc is a slightly modified gcc which produces x86 code that can be verified. The Lind glibc redirects system calls normally sent to the OS back into the Lind python runtime. Besides that, building applications for Lind is no different than building standard programs with GCC.
+
+### Lind filesystem
+- Lind offers a custom filesystem, the actual file data for which is stored in the `lind_project/lind/lindenv/fs` directory
+- It relates to the files that lind can access within the sandbox.
+- Files inside the lind filesystem can also be be traversed, copied, updated, deleted using the `lindfs` command
+- In the external fs, they are stored in non-encrypted form, thus file contents of files inside lindfs can also be directly accessed from outside. For example: `linddata.1961` represents the `test.txt` from inside the lind filesystem:
+
+![Screen Shot 2024-01-24 at 23.14.24.jpg](https://prod-files-secure.s3.us-west-2.amazonaws.com/d4a8983f-e356-4a94-a8d4-d4e2f54441cc/d7552bf0-120c-4716-9df7-168ec051692f/Screen_Shot_2024-01-24_at_23.14.24.jpg)
+
+- Files in the external filesystem are labeled using `linddata+<inode of file inside lind fs>` For example, the inode of the `test.txt` file is `1961` inside the lind fs as can be seen below using the `lind /bin/ls -i <filename>` command -
+    
+    ![Screen Shot 2024-01-24 at 23.18.06.jpg](https://prod-files-secure.s3.us-west-2.amazonaws.com/d4a8983f-e356-4a94-a8d4-d4e2f54441cc/aaefce41-23eb-4248-8870-eeb90f9b24a6/Screen_Shot_2024-01-24_at_23.18.06.jpg)
+    
+- More implementation details can be found in - `lind_project/src/safeposix-rust/src/safeposix/filesystem.rs`
