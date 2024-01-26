@@ -88,4 +88,10 @@ Code can be broken down into trusted and untrusted. The majority of the untruste
 
 ## **How programs are built and run**
 
-Lind programs are standard C programs (or anything else gcc compiles to x86); however, they must be compiled with the Native Client GCC implementation, and linked with a special version of glibc built for Lind. The native client gcc is a slightly modified gcc which produces x86 code that can be verified. The Lind glibc redirects system calls normally sent to the OS back into the Lind python runtime. Besides that, building applications for Lind is no different than building standard programs with GCC.
+Lind programs are standard C programs (or anything else gcc compiles to x86); however, they must be compiled with the Native Client GCC implementation, and linked with a special version of glibc built for Lind. The native client gcc is a slightly modified gcc which produces x86 code that can be verified.
+The Lind glibc redirects system calls, originally intended for the OS, to lind-glibc. Then, lind-glibc forwards these calls to NaCl, where one of three scenarios occurs: 
+  1. The system call is entirely handled within NaCl
+  2. The system call is sent to RustPosix and emulated entirely in userspace
+  3. The system call is forwarded to RustPosix but then requires kernel interaction.
+
+Besides the above handling of syscalls, building applications for Lind is no different than building standard programs with GCC.
