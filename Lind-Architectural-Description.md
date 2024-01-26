@@ -86,3 +86,41 @@ The safe system calls are executed via a limited API to request limited resource
     * `comm.rs` - network related calls
     * `timer.rs` - time related calls
     * `misc.rs` - locks, serialization, etc.
+
+## Lind Filesystem
+- Lind offers a custom filesystem, the actual file data for which is stored in the `lind_project/lind/lindenv/fs` directory
+- It relates to the files that lind can access within the sandbox.
+- Files inside the lind filesystem can also be be traversed, copied, updated, deleted using the `lindfs` command
+- In the external fs, they are stored in non-encrypted form, thus file contents of files inside lindfs can also be directly accessed from outside. For example: `linddata.1961` represents the `test.txt` from inside the lind filesystem:
+
+```bash
+[1:0 0:430] 04:11:42 Thu Jan 25 [lind@26dfeb0d33b6: +1] ~/lind_project/lind/lindenv/fs                                                          
+@(1:430) $ ls -l linddata.1961                                                                                                                  
+-rw-r--r-- 1 lind lind 51 Jan 19 02:07 linddata.1961                                                                                            
+3677/32022MB    11.58 4.70 2.45 6/1392 496      (0)                                                                                             
+[1:0 0:431] 04:11:57 Thu Jan 25 [lind@26dfeb0d33b6: +1] ~/lind_project/lind/lindenv/fs                                                          
+@(1:431) $ cat linddata.1961                                                                                                                    
+This is a test of the wonderful fork call in lind.3572/32022MB  9.02 4.93 2.64 21/1420 522      (0)                                             
+[1:0 0:432] 04:12:50 Thu Jan 25 [lind@26dfeb0d33b6: +1] ~/lind_project/lind/lindenv/fs                                                          
+@(1:432) $ lindfs ls /test.txt                                                                                                                  
+/test.txt                                                                                                                                       
+1781/32022MB    7.68 5.18 2.83 3/1378 549       (0)                                                                                             
+[1:0 0:432] 04:13:30 Thu Jan 25 [lind@26dfeb0d33b6: +1] ~/lind_project/lind/lindenv/fs                                                          
+@(1:432) $ lind /bin/cat /test.txt                                                                                                
+                                                                                                                                                
+executing: [sel_ldr -a -- "runnable-ld.so" --library-path "/lib/glibc" /bin/cat /test.txt]                                        
+[551,3629352960:04:13:39.654914] BYPASSING ALL ACL CHECKS                                                                                       
+This is a test of the wonderful fork call in lind.1816/32022MB  6.81 5.08 2.82 5/1382 578       (0)
+```
+
+- Files in the external filesystem are labeled using `linddata+<inode of file inside lind fs>` For example, the inode of the `test.txt` file is `1961` inside the lind fs as can be seen below using the `lind /bin/ls -i <filename>` command -
+```bash
+[1:0 0:436] 04:15:48 Thu Jan 25 [lind@26dfeb0d33b6: +1] ~/lind_project/lind/lindenv/fs 
+@(1:436) $ lind /bin/ls -i /test.txt
+
+executing: [sel_ldr -a -- "runnable-ld.so" --library-path "/lib/glibc" /bin/ls -i /test.txt]
+[754,2334926848:04:16:01.003393] BYPASSING ALL ACL CHECKS
+1961 /test.txt
+```
+
+- More implementation details can be found in - `lind_project/src/safeposix-rust/src/safeposix/filesystem.rs`
