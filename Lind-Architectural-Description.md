@@ -88,8 +88,9 @@ The safe system calls are executed via a limited API to request limited resource
     * `misc.rs` - locks, serialization, etc.
 
 ## Lind Filesystem
-- Lind offers a custom filesystem, the actual file data for which is stored in the `lind_project/lind/lindenv/fs` directory
-- It relates to the files that lind can access within the sandbox.
+- We simulate a file system within Lind, making the Lind file system independent from the native file system. This means that native paths and LindFS paths are completely different and unrelated.
+- The lind filesystem relates to the files that lind can access within the sandbox.
+- The actual data for it is stored in the `lind_project/lind/lindenv/fs` directory
 - Files inside the lind filesystem can also be be traversed, copied, updated, deleted using the `lindfs` command
 - In the external fs, they are stored in non-encrypted form, thus file contents of files inside lindfs can also be directly accessed from outside. For example: `linddata.1961` represents the `test.txt` from inside the lind filesystem:
 
