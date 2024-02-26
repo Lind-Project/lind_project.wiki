@@ -87,7 +87,8 @@ The safe system calls are executed via a limited API to request limited resource
     * `timer.rs` - time related calls
     * `misc.rs` - locks, serialization, etc.
 
-## Lind Filesystem
+
+### Lind Filesystem
 - We simulate a file system within Lind, making the Lind file system independent from the native file system. This means that native paths and LindFS paths are completely different and unrelated.
 - The lind filesystem relates to the files that lind can access within the sandbox.
 - The actual data for it is stored in the `lind_project/lind/lindenv/fs` directory
@@ -125,3 +126,6 @@ executing: [sel_ldr -a -- "runnable-ld.so" --library-path "/lib/glibc" /bin/ls -
 ```
 
 - More implementation details can be found in - `lind_project/src/safeposix-rust/src/safeposix/filesystem.rs`
+
+### Other
+- Lind Signal Handling Implementation documented in - `lind_project/docs/signal-handling-implementationl.md`
