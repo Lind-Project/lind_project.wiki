@@ -21,6 +21,13 @@ rustup toolchain install nightly
 rustup default nightly
 ```
 
+If the nightly toolchain is already installed, you might face some errors on updating the compiler, like `could not rename component file`. 
+Use the below to fix it.
+```
+rustup uninstall nightly
+rustup install nightly
+```
+
 We are currently attempting to fix our build of `glibc` to use modern tooling, until then we need to use earlier versions of `make` and `texinfo`.
 
 The following dependencies can be compiled from the source distributions
