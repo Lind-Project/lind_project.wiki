@@ -13,6 +13,7 @@ To enable debug symbols when compiling RustPOSIX set this environment variable: 
 System Calls that are not simulated inside native_client can be traced by setting 
 1. `export TRACING_ENABLED=1`
 2. make -> rebuild native client
+3. install -> install native client
 
 Now the tracing is enabled and by default writes to strace_output.txt located at -> `/home/lind/lind_project/lind/lindenv/fs/`.
 Tracing Falls back to `stderr` incase of issues with opening the destination file.
