@@ -5,7 +5,7 @@ docker pull securesystemslab/lind-lamp
 docker run --privileged --ipc=host --cap-add=SYS_PTRACE --cap-add=SYS_ADMIN --name=demo_lind_lamp -p 8888:80 -it securesystemslab/lind-lamp /bin/bash
 ```
 
-## Connecting to the LAMP Stack
+## Connecting to the LIND LAMP Stack
 
 From another terminal you can curl or run the [wrk benchmarker](https://github.com/wg/wrk.git)
 
