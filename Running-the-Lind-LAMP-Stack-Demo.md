@@ -2,11 +2,11 @@
 
 The test sets up and runs the entire LAMP stack (Postgres, Nginx, Python w/ Gunicorn + Flask) using Lind, serving a dynamic HTML page of 2MB. Each request sent on flask generates 2048 database rows and performs INSERT, SELECT and DELETE on the rows.
 
-## Launching the LIND LAMP stack
+## Launching the Lind LAMP stack
 
 Currently only works on Linux
 
-To launch the LIND LAMP Stack you can run:
+To launch the Lind LAMP Stack you can run:
 
 ```
 docker pull securesystemslab/lind-lamp 
@@ -19,7 +19,7 @@ The LAMP Stack is ready to connect when you see gunicorn print:
 [2024-04-24 22:29:13 +0000] [28] [INFO] Booting worker with pid: 28
 ```
 
-## Connecting to the LIND LAMP Stack
+## Connecting to the Lind LAMP Stack
 
 From another terminal you can curl or run the [wrk benchmarker](https://github.com/wg/wrk.git)
 
