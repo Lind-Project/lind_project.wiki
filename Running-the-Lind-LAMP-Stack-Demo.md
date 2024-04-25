@@ -26,6 +26,14 @@ wrk -t1 -c1 -d30 --timeout 30 http://localhost:8888/
 This will yield benchmarking results in the form of:
 
 ```
+Running 30s test @ http://localhost:8888/
+  1 threads and 1 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency   637.44ms  215.59ms   1.04s    58.70%
+    Req/Sec     1.37      0.68     3.00     89.13%
+  46 requests in 30.03s, 96.33MB read
+Requests/sec:      1.53
+Transfer/sec:      3.21MB
 
 ```
 
