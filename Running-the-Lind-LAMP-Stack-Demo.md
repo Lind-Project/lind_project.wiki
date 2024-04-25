@@ -1,3 +1,7 @@
+## Test Description
+
+The test sets up and runs the entire LAMP stack (Postgres, Nginx, Python w/ Gunicorn + Flask) using Lind, serving a dynamic HTML page of 2MB. Each request sent on flask generates 2048 database rows and performs INSERT, SELECT and DELETE on the rows.
+
 ## Launching the LIND LAMP stack
 
 Currently only works on Linux
@@ -19,6 +23,15 @@ The LAMP Stack is ready to connect when you see gunicorn print:
 
 From another terminal you can curl or run the [wrk benchmarker](https://github.com/wg/wrk.git)
 
+
+You can run curl to run a quick test which will generate our example 2MB html file.
+
+```
+curl http://localhost:8888/ > out.html 
+```
+
+You can run the benchmark using wrk with the following command:
+
 ```
 wrk -t1 -c1 -d30 --timeout 30 http://localhost:8888/
 ```
@@ -38,16 +51,7 @@ Transfer/sec:      3.21MB
 ```
 
 
-Alternatively, you can run curl to run a quick test which will generate our example 2MB html file.
 
-```
-curl http://localhost:8888/ > out.html 
-```
-
-
-## Test Description
-
-The test sets up and runs the entire LAMP stack (Postgres, Nginx, Python w/ Gunicorn + Flask), serving a dynamic HTML page of 2MB. Each request sent on flask generates 2048 database rows and performs INSERT, SELECT and DELETE on the rows.
 
 
 
