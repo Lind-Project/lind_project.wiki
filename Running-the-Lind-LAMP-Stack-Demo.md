@@ -1,5 +1,7 @@
 ## Launching the LIND LAMP stack
 
+Currently only works on Linux
+
 ```
 docker pull securesystemslab/lind-lamp 
 docker run --privileged --ipc=host --cap-add=SYS_PTRACE --cap-add=SYS_ADMIN --name=demo_lind_lamp -p 8888:80 -it securesystemslab/lind-lamp /bin/bash
