@@ -19,5 +19,5 @@ wrk -t1 -c1 -d30 --timeout 30 http://localhost:8888/
 
 ## Test Description
 
-The test sets up and runs the entire LAMP stack (Postgres, Nginx, Python Flask), serving a dynamic HTML page of 2MB. Each request sent on flask generates 2048 database rows and performs INSERT, SELECT and DELETE on the rows.
+The test sets up and runs the entire LAMP stack (Postgres, Nginx, Python w/ Gunicorn + Flask), serving a dynamic HTML page of 2MB. Each request sent on flask generates 2048 database rows and performs INSERT, SELECT and DELETE on the rows.
 
