@@ -2,16 +2,11 @@
 
 ## Installation
 
-##### 1. Create a new container
 Pull the image from DockerHub, if you haven't already
 `docker pull securesystemslab/lind`
 
 Creating a new container: 
 `docker run --privileged --ipc=host --cap-add=SYS_PTRACE -it securesystemslab/lind /bin/bash`
-
-##### 2. Check and change the directory
-`cd` intto the `lind_project` directory located at `/home/lind/lind_project`
-
 
 ## Compiling and Running a program with Lind
 You cannot directly use `gcc` to compile programs for Lind. Instead, you can run the tool `lindsh` first, and use the commands `compile`, `gcc`, or `cc` in this special compiler.
